@@ -23,7 +23,7 @@ http.createServer((req, res) => {
   catch { res.writeHead(400); return res.end("Bad request"); }
 
   let file = path.resolve(root, "." + pathname);
-  if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
+  if (file !== root && !file.startsWith(root + path.sep)) {
     res.writeHead(403); return res.end("Forbidden");
   }
   if (pathname.endsWith("/")) file = path.join(file, "index.html");
