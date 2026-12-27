@@ -53,8 +53,8 @@ function initMap(){
     return;
   }
   map = L.map("map",{scrollWheelZoom:false}).setView([44.0486,43.0594],13);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
   const icon = L.divIcon({className:"custom-map-marker",html:'<span style="display:block;width:15px;height:15px;border:3px solid #102a35;background:#79d4c2;border-radius:50%;box-shadow:0 0 0 5px #79d4c255"></span>',iconSize:[15,15],iconAnchor:[7,7]});
   places.forEach(place=>{
