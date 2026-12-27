@@ -154,3 +154,77 @@
   .modal-content h2{font-size:29px}
   .modal-actions{align-items:flex-start;flex-direction:column}
 }
+
+
+/* DESIGN 2 — Кавказский журнал: тёплая бумага, природные оттенки, редакционная типографика */
+:root{--bg:#f3eee4;--bg2:#e9e1d3;--panel:#fffaf1;--text:#26362f;--muted:#7c8175;--line:rgba(66,77,61,.18);--mint:#527c69;--blue:#718c83;--gold:#b58c55}
+body{background:#f3eee4;color:#26362f}
+.topographic{opacity:.045;background-image:repeating-radial-gradient(ellipse at 80% 10%,transparent 0 24px,#637b67 25px 26px,transparent 27px 43px)}
+.site-header{background:rgba(249,245,237,.94);border-bottom:1px solid #d8d0c1}
+.brand{color:#26362f}.brand b{color:#527c69}.brand small{color:#858678}.brand-mark{color:#527c69}
+.main-nav{color:#536157}.main-nav a:hover,.text-link:hover{color:#527c69}.nav-city{border-color:#d7cebd}.nav-city span{color:#527c69}
+.menu-toggle{color:#26362f}
+.hero{background:#e9e1d3}
+.eyebrow,.section-kicker{color:#66816b}
+.eyebrow span,.note-line{background:#66816b}
+h1{color:#29382f}h1 em,h2 em{color:#71866d}
+.hero-copy>p{color:#657066}
+.button-primary{background:#496b58;color:#fffaf1}.button-primary:hover{background:#365846}
+.text-link{color:#526257}
+.hero-note,.hero-bottom{color:#808578}.hero-bottom{border-color:#d0c7b7}
+.hero-art{background:radial-gradient(ellipse at 58% 47%,rgba(104,130,103,.19),transparent 58%)}
+.sun{background:rgba(181,140,85,.17);border-color:rgba(181,140,85,.38)}
+.peak-back{border-bottom-color:#aab6a0}.peak-mid{border-bottom-color:#7e9b87}.peak-front{border-bottom-color:#587b6c}
+.peak:after{border-bottom-color:rgba(250,247,235,.9)}
+.contour{border-color:rgba(75,112,91,.42)}
+.art-label{color:#65786d}.art-stamp{color:#527c69;border-color:rgba(75,112,91,.4)}.art-stamp b{color:#b58c55}
+.intro{border-color:#d8d0c1}
+.intro h2 em{color:#a47c49}
+.intro-grid p{color:#69746a}
+.today-section{background:#f8f4ec}
+.today-intro{color:#687369}
+.places{background:#e8e1d5}
+.section-heading h2{color:#29382f}
+.heading-aside{color:#70786d}
+.filter-chip{border-color:#c9c1b2;color:#5f6b60;background:transparent}
+.filter-chip:hover,.filter-chip.active{background:#496b58;border-color:#496b58;color:#fffaf1}
+.place-card,.place-card:hover{background:#fffaf2;border-color:#ddd4c4}
+.place-card:hover{box-shadow:0 18px 42px rgba(57,67,52,.13)}
+.place-card h3{color:#2c3b32}
+.place-card p{color:#687369}
+.place-type,.photo-category{color:#dce8d8}
+.place-icon{border-color:#c4d0c1;color:#527c69}
+.place-arrow{color:#527c69}
+.photo-credit{color:#718579}
+.data-note{color:#778074}
+.map-section{background:#d9e0d6}
+.map-copy h2{color:#29382f}.map-copy>p{color:#626f65}
+.map-legend{color:#536257}
+.legend-dot{background:#527c69;box-shadow:0 0 0 4px rgba(82,124,105,.15)}
+.legend-ring{border-color:#b58c55}
+.button-outline{border-color:#66816b;color:#496b58}
+.button-outline:hover{background:#496b58;color:#fffaf1}
+.map-caption{color:#6f7b70}
+.routes{background:#f3eee4}
+.route-teaser{border-color:#d8d0c1}
+.route-teaser h3{color:#2c3b32}.route-teaser p{color:#69756b}
+.route-number{color:#66816b}.route-action{color:#496b58;border-color:#9db2a1}
+.cta-band{background:#506f5e}.cta-band:after{border-color:rgba(246,242,230,.22);box-shadow:0 0 0 35px rgba(246,242,230,.04),0 0 0 70px rgba(246,242,230,.04)}
+.cta-band .section-kicker{color:#e4eadb}.cta-band h2{color:#fffaf1}
+.button-light{background:#f6f0e4;color:#405b4a}
+.footer{background:#f3eee4;color:#7a8175;border-top:1px solid #d8d0c1}
+.footer .brand{color:#2c3b32}
+.modal-backdrop{background:rgba(28,37,29,.68)}
+.modal-panel{background:#f8f3e9;border-color:#d0c6b5}
+.modal-close{background:#496b58;border-color:#496b58}
+.modal-content h2{color:#29382f}
+.modal-description,.detail-block p{color:#626f65}
+.detail-block{border-color:#ded6c8}
+.detail-block h3{color:#527c69}
+.modal-meta{color:#718075}
+.modal-source{color:#527c69;border-color:#a8b7a6}
+#map{border-color:#c7cfc3}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#f8f3e9;color:#29382f}
+.leaflet-popup-content a{color:#527c69}
+@media(max-width:850px){.main-nav{background:#f8f4ec;border-color:#d8d0c1}}
+@media(max-width:700px){.hero{background:#e9e1d3}}
