@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d2a">
   <meta property="og:title" content="ГОРЫ РЯДОМ — Путеводитель по Пятигорску">
-  <meta property="og:description" content="Фотографии достопримечательностей, карта и маршруты Пятигорска.">
-  <meta name="description" content="Путеводитель по Пятигорску: достопримечательности, парки, музеи, отдых и интерактивная карта интересных мест.">
+  <meta property="og:description" content="Фотографии достопримечательностей, карта, подборка дня и полезные подробности о местах Пятигорска.">
+  <meta name="description" content="Путеводитель по Пятигорску: достопримечательности, парки, музеи, идеи на сегодня и интерактивная карта интересных мест.">
   <title>ГОРЫ РЯДОМ — путеводитель по Пятигорску</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +18,7 @@
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
-      <a href="#places">Места</a><a href="#map-section">Карта</a><a href="#routes">Маршруты</a>
+      <a href="#today">Сегодня</a><a href="#places">Места</a><a href="#map-section">Карта</a><a href="#routes">Маршруты</a>
       <a class="nav-city" href="#about">Пятигорск <span>⌄</span></a>
     </nav>
   </header>
@@ -48,8 +46,14 @@
       <div class="intro-grid"><h2>Город, в котором<br>есть куда <em>свернуть.</em></h2><p>Собрали интересные точки Пятигорска в одном месте. Выбирай направление, изучай карту и открывай город в своём темпе.</p></div>
     </section>
 
+    <section class="today-section section-wrap" id="today">
+      <div class="section-heading"><div><div class="section-kicker">02 — НЕБОЛЬШАЯ ПОДБОРКА</div><h2>Что посмотреть <em>сегодня.</em></h2></div><div class="heading-aside" id="todayDate">Идеи для прогулки по Пятигорску</div></div>
+      <p class="today-intro">Три места для знакомства с городом. Подборка меняется каждый день — выбери то, что тебе интересно.</p>
+      <div class="today-grid" id="todayGrid" aria-live="polite"></div>
+    </section>
+
     <section class="places section-wrap" id="places">
-      <div class="section-heading"><div><div class="section-kicker">02 — ЧТО ПОСМОТРЕТЬ</div><h2>Найди своё место<span>.</span></h2></div><div class="heading-aside">Выбери категорию<br>и отправляйся исследовать</div></div>
+      <div class="section-heading"><div><div class="section-kicker">03 — ЧТО ПОСМОТРЕТЬ</div><h2>Найди своё место<span>.</span></h2></div><div class="heading-aside">Выбери категорию<br>и отправляйся исследовать</div></div>
       <div class="category-row" id="categoryFilters">
         <button class="filter-chip active" data-category="all">Все места <span>✳</span></button>
         <button class="filter-chip" data-category="sights">Достопримечательности</button>
@@ -62,21 +66,37 @@
     </section>
 
     <section class="map-section" id="map-section">
-      <div class="map-copy"><div class="section-kicker">03 — ИНТЕРАКТИВНАЯ КАРТА</div><h2>Город<br>на ладони<span>.</span></h2><p>Все отмеченные места собраны на одной карте. Нажми на точку, чтобы узнать больше и построить путь.</p><div class="map-legend"><span><i class="legend-dot"></i> Интересные места</span><span><i class="legend-ring"></i> Ты здесь изучаешь</span></div><a class="button button-outline" id="openFullMap" href="https://www.openstreetmap.org/#map=13/44.0486/43.0594" target="_blank" rel="noopener">Открыть карту отдельно ↗</a></div>
-      <div class="map-frame"><div id="map" role="application" aria-label="Карта интересных мест Пятигорска"></div><div class="map-caption"><span>ПЯТИГОРСК, КАВКАЗ</span><span>44.0486° N / 43.0594° E</span></div></div>
+      <div class="map-copy"><div class="section-kicker">04 — ИНТЕРАКТИВНАЯ КАРТА</div><h2>Город<br>на ладони<span>.</span></h2><p>Все отмеченные места собраны на одной карте. Открой карточку места и нажми «Показать на карте».</p><div class="map-legend"><span><i class="legend-dot"></i> Интересные места</span><span><i class="legend-ring"></i> Выбранная точка</span></div><a class="button button-outline" id="openFullMap" href="https://yandex.ru/maps/?ll=43.0594%2C44.0486&z=13&l=map" target="_blank" rel="noopener">Открыть карту отдельно ↗</a></div>
+      <div class="map-frame"><div id="map" role="region" aria-label="Карта интересных мест Пятигорска"><iframe title="Интерактивная карта достопримечательностей Пятигорска" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="map-caption"><span>ПЯТИГОРСК, КАВКАЗ</span><span>44.0486° N / 43.0594° E</span></div></div>
     </section>
 
     <section class="routes section-wrap" id="routes">
-      <div class="section-heading"><div><div class="section-kicker">04 — ИДЕИ ДЛЯ ПРОГУЛКИ</div><h2>Путь — это тоже <em>впечатление.</em></h2></div><p class="heading-aside">Готовые идеи для знакомства<br>с городом — скоро здесь.</p></div>
-      <div class="route-teaser"><div class="route-number">01</div><div><h3>Первое знакомство с Пятигорском</h3><p>Знаковые места и прогулка по историческому центру.</p></div><span class="soon-label">СКОРО</span></div>
-      <div class="route-teaser"><div class="route-number">02</div><div><h3>Зелёные уголки города</h3><p>Парки, аллеи и места для спокойного отдыха.</p></div><span class="soon-label">СКОРО</span></div>
+      <div class="section-heading"><div><div class="section-kicker">05 — ИДЕИ ДЛЯ ПРОГУЛКИ</div><h2>Путь — это тоже <em>впечатление.</em></h2></div><p class="heading-aside">Выбирай готовую идею<br>и открывай места по порядку.</p></div>
+      <div class="route-teaser"><div class="route-number">01</div><div><h3>Первое знакомство с Пятигорском</h3><p>Цветник → Галерея Лермонтова → Эолова арфа → Провал.</p></div><a class="route-action" href="#" data-route="classic">Открыть маршрут ↗</a></div>
+      <div class="route-teaser"><div class="route-number">02</div><div><h3>Зелёные уголки города</h3><p>Парк Кирова → Цветник → прогулка по склонам Машука.</p></div><a class="route-action" href="#" data-route="green">Открыть маршрут ↗</a></div>
     </section>
 
     <section class="cta-band"><div class="cta-mountain">⌁</div><div><div class="section-kicker">ТВОЙ ГОРОД. ТВОЁ ОТКРЫТИЕ.</div><h2>Пятигорск ближе,<br>чем кажется.</h2></div><a href="#map-section" class="button button-light">Начать исследовать ↗</a></section>
   </main>
 
+  <div class="place-modal" id="placeModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+      <div class="modal-photo-wrap"><img id="modalImage" alt=""><span id="modalCategory"></span></div>
+      <div class="modal-content">
+        <div class="section-kicker">ПОДРОБНО О МЕСТЕ</div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription" class="modal-description"></p>
+        <div class="detail-block"><h3>Чем интересно</h3><p id="modalHighlight"></p></div>
+        <div class="detail-block"><h3>Совет для посещения</h3><p id="modalTip"></p></div>
+        <div class="modal-meta"><span id="modalDuration"></span><span id="modalCoords"></span></div>
+        <div class="modal-actions"><a class="button button-primary" id="modalMapLink" href="#" target="_blank" rel="noopener">Показать на карте ↗</a><a class="modal-source" id="modalSource" href="#" target="_blank" rel="noopener noreferrer">Источник фотографии ↗</a></div>
+      </div>
+    </section>
+  </div>
+
   <footer class="footer"><a class="brand" href="#"><span class="brand-mark">⌁</span><span>ГОРЫ <b>РЯДОМ</b><small>ПУТЕВОДИТЕЛЬ ПО КАВКАЗУ</small></span></a><span>ПУТЕШЕСТВУЙ С ЛЮБОПЫТСТВОМ</span><span>© 2026 ГОРЫ РЯДОМ</span></footer>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>
