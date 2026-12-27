@@ -55,20 +55,38 @@ grid.addEventListener("keydown",event=>{
     event.preventDefault();selectPlace(event.target.dataset.place);
   }
 });
+function showMapFallback(){
+  const mapElement=document.getElementById("map");
+  if(!mapElement||mapElement.dataset.fallbackShown==="true")return;
+  mapElement.dataset.fallbackShown="true";
+  const points=places.map(place=>`${place.lon}%2C${place.lat}`).join("~");
+  const yandexUrl=`https://yandex.ru/map-widget/v1/?ll=43.0594%2C44.0486&z=13&pt=${points}&l=map`;
+  mapElement.innerHTML=`<iframe title="Карта достопримечательностей Пятигорска" src="${yandexUrl}" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="display:block;width:100%;height:100%;min-height:360px;border:0"></iframe>`;
+}
 function initMap(){
+  const mapElement=document.getElementById("map");
   if(!window.L){
-    document.getElementById("map").innerHTML='<p style="padding:24px;color:#edf4f2">Не удалось загрузить карту. Проверь подключение к интернету.</p>';
+    showMapFallback();
     return;
   }
   map=L.map("map",{scrollWheelZoom:false}).setView([44.0486,43.0594],13);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
-  map.whenReady(()=>setTimeout(()=>map.invalidateSize(),250));
+  let loadedTiles=0;
+  tiles.on("tileload",()=>{loadedTiles++;});
+  tiles.on("tileerror",()=>{
+    if(loadedTiles===0)showMapFallback();
+  });
+  setTimeout(()=>{
+    if(loadedTiles===0)showMapFallback();
+    else map.invalidateSize();
+  },7000);
+  map.whenReady(()=>setTimeout(()=>map.invalidateSize(),300));
   const icon=L.divIcon({className:"custom-map-marker",html:'<span style="display:block;width:15px;height:15px;border:3px solid #102a35;background:#79d4c2;border-radius:50%;box-shadow:0 0 0 5px #79d4c255"></span>',iconSize:[15,15],iconAnchor:[7,7]});
   places.forEach(place=>{
     const marker=L.marker([place.lat,place.lon],{icon}).addTo(map);
-    marker.bindPopup(`<strong>${place.name}</strong><br><span>${place.description}</span><br><a href="https://www.openstreetmap.org/directions?to=${place.lat}%2C${place.lon}" target="_blank" rel="noopener">Построить маршрут ↗</a>`);
+    marker.bindPopup(`<strong>${place.name}</strong><br><span>${place.description}</span><br><a href="https://yandex.ru/maps/?rtext=~${place.lat}%2C${place.lon}" target="_blank" rel="noopener">Построить маршрут ↗</a>`);
     markers.set(place.id,marker);
   });
 }
