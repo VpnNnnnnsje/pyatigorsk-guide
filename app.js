@@ -79,10 +79,11 @@ function closeModal(){
 function showOnMap(id){
   const place=places.find(item=>item.id===id);
   if(!place)return;
-  const points=places.map(item=>`${item.lon},${item.lat},pm2rdm`).join("~");
-  const src=`https://yandex.ru/map-widget/v1/?ll=${place.lon}%2C${place.lat}&z=15&l=map&pt=${encodeURIComponent(points)}`;
+  const marker=`${place.lon},${place.lat},pm2rdm`;
+  const src=`https://yandex.ru/map-widget/v1/?ll=${place.lon}%2C${place.lat}&z=16&l=map&pt=${encodeURIComponent(marker)}`;
   document.querySelector("#map iframe").src=src;
-  document.getElementById("openFullMap").href=`https://yandex.ru/maps/?pt=${place.lon}%2C${place.lat}&z=15&l=map`;
+  document.getElementById("openFullMap").href=`https://yandex.ru/maps/?pt=${place.lon}%2C${place.lat}&z=16&l=map`;
+  document.querySelector(".map-caption span:last-child").textContent=`${place.lat.toFixed(4)}° N / ${place.lon.toFixed(4)}° E · ${place.name}`;
   closeModal();
   document.getElementById("map-section").scrollIntoView({behavior:"smooth"});
 }
@@ -117,6 +118,7 @@ document.addEventListener("keydown",event=>{
   }
 });
 document.getElementById("modalMapLink").addEventListener("click",event=>{
+  event.preventDefault();
   const id=document.getElementById("modalTitle").textContent;
   const place=places.find(p=>p.name===id);
   if(place)showOnMap(place.id);
